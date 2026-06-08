@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-mark">✓</span>
+          <span class="logo-text">Tarefas</span>
+        </div>
+        <p class="sidebar-tagline">Organize. Foque. Conclua.</p>
+      </div>
+
+      <nav class="filter-nav">
+        <p class="nav-label">Visualizar</p>
+        <button class="filter-btn active" data-filter="todas">
+          <span class="filter-icon">◈</span> Todas
+          <span class="filter-count" id="count-todas">0</span>
+        </button>
+        <button class="filter-btn" data-filter="pendente">
+          <span class="filter-icon">○</span> Pendentes
+          <span class="filter-count" id="count-pendente">0</span>
+        </button>
+        <button class="filter-btn" data-filter="concluida">
+          <span class="filter-icon">●</span> Concluídas
+          <span class="filter-count" id="count-concluida">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-stats">
+        <p class="nav-label">Progresso</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <p class="progress-label" id="progress-label">0 de 0 concluídas</p>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <header class="main-header">
+        <div>
+          <h1 class="main-title">Minhas Tarefas</h1>
+          <p class="main-subtitle" id="date-label"></p>
+        </div>
+        <div class="pending-badge" id="pending-badge">
+          <span id="pending-count">0</span> pendentes
+        </div>
+      </header>
+
+      <!-- Add Task Form -->
+      <section class="add-task-section">
+        <div class="add-task-card">
+          <div class="form-row">
+            <input
+              type="text"
+              id="task-input"
+              class="task-input"
+              placeholder="Qual é a próxima tarefa?"
+              maxlength="200"
+              autocomplete="off"
+            />
+            <select id="priority-select" class="priority-select">
+              <option value="alta">🔴 Alta</option>
+              <option value="media" selected>🟡 Média</option>
+              <option value="baixa">🟢 Baixa</option>
+            </select>
+            <button id="add-btn" class="add-btn" aria-label="Adicionar tarefa">
+              <span>+</span> Adicionar
+            </button>
+          </div>
+          <p class="error-msg hidden" id="error-msg" role="alert"></p>
+        </div>
+
+        <!-- AI Suggestion -->
+        <details class="ai-section">
+          <summary class="ai-toggle">
+            <span class="ai-icon">✦</span> Sugestões com IA
+          </summary>
+          <div class="ai-body">
+            <p class="ai-description">Descreva um contexto e a IA vai sugerir tarefas relevantes para você.</p>
+            <div class="ai-form-row">
+              <input
+                type="text"
+                id="ai-context-input"
+                class="task-input"
+                placeholder="Ex: planejamento semanal de estudos, preparar viagem…"
+              />
+              <button id="ai-suggest-btn" class="ai-btn">
+                <span id="ai-btn-text">✦ Sugerir</span>
+                <span id="ai-spinner" class="spinner hidden"></span>
+              </button>
+            </div>
+            <div id="ai-suggestions" class="ai-suggestions hidden"></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Task List -->
+      <section class="task-list-section">
+        <div id="task-list" class="task-list"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <p class="empty-icon">📭</p>
+          <p class="empty-title">Nenhuma tarefa aqui</p>
+          <p class="empty-sub">Adicione uma tarefa acima para começar.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <p class="modal-title">Remover tarefa?</p>
+      <p class="modal-body" id="modal-task-name"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="modal-btn modal-btn-cancel">Cancelar</button>
+        <button id="modal-confirm" class="modal-btn modal-btn-confirm">Remover</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/app.js"></script>
+  <script src="src/ai.js"></script>
+</body>
+</html>

@@ -1,14 +1,6 @@
 ✅ To-Do List — com IA integrada
-Aplicação web de gerenciamento de tarefas com sugestões geradas por Inteligência Artificial (Anthropic Claude).
+Aplicação web de gerenciamento de tarefas com sugestões geradas por Inteligência Artificial.
 > Projeto desenvolvido com auxílio de IA para especificação, estruturação e geração de código.
----
-🚀 Demo
-Abra o arquivo `index.html` diretamente no navegador — nenhuma instalação necessária.
-```bash
-git clone https://github.com/SEU_USUARIO/todo-app.git
-cd todo-app
-# Abra index.html no navegador
-```
 ---
 ✨ Funcionalidades
 Funcionalidade	Descrição
@@ -19,28 +11,24 @@ Funcionalidade	Descrição
 🔍 Filtrar tarefas	Todas / Pendentes / Concluídas
 📊 Progresso	Barra de progresso e contadores em tempo real
 💾 Persistência	Dados salvos no localStorage
-🤖 Sugestão por IA	Claude sugere tarefas a partir de um contexto
 ---
 🤖 Sugestões por IA
 A funcionalidade de IA usa a Anthropic API para gerar sugestões de tarefas contextuais.
 Como funciona:
 Expanda a seção "Sugestões com IA"
 Descreva um contexto (ex: "preparar apresentação trimestral")
-Clique em Sugerir — Claude retorna 5 tarefas práticas
+Clique em Sugerir — IA retorna 5 tarefas práticas
 Clique em + Adicionar nas sugestões que quiser incluir
-> **Nota:** A API da Anthropic é chamada diretamente do navegador. Em produção, recomenda-se um proxy de backend para proteger a chave de API.
+> **Nota:** A API é chamada diretamente do navegador. Em produção, recomenda-se um proxy de backend para proteger a chave de API.
 ---
 🏗️ Estrutura do Projeto
 ```
 todo-app/
-├── index.html            # Estrutura HTML
-├── src/
-│   ├── style.css         # Design system e estilos
-│   ├── app.js            # TaskManager + lógica da UI
-│   └── ai.js             # Integração com Anthropic API
-├── docs/
-│   └── ESPECIFICACAO.md  # Especificação completa do sistema
-└── README.md
+  index.html            # Estrutura HTML
+  style.css         # Design system e estilos
+  app.js            # TaskManager + lógica da UI
+  ai.js             # Integração com Anthropic API
+  README.md
 ```
 ---
 📐 Regras de Negócio (resumo)
@@ -55,7 +43,7 @@ Veja a especificação completa em `docs/ESPECIFICACAO.md`.
 🛠️ Tecnologias
 HTML5 / CSS3 / JavaScript (Vanilla) — sem frameworks
 localStorage — persistência local
-Anthropic API — sugestões por IA
+API — sugestões por IA
 Google Fonts — Inter + JetBrains Mono
 ---
 📄 Documentação
@@ -65,13 +53,12 @@ Descrição das funcionalidades
 9 Critérios de Aceite (formato Dado/Quando/Então)
 Modelo de dados
 Como a IA foi utilizada no desenvolvimento
-👉 `docs/ESPECIFICACAO.md`
+👉 `README.md`- fora Da Pasta e Dentro Tbm
 ---
 🤝 Como a IA foi utilizada
-Durante o desenvolvimento, Claude (Anthropic) auxiliou em:
+Durante o desenvolvimento, IA auxiliou em:
 Refinamento da especificação — casos de borda, regras de negócio, formato Dado/Quando/Então
-Estruturação do projeto — separação de responsabilidades, nomenclatura de módulos
-Geração de código — TaskManager, sistema de filtragem, animações CSS, integração de API
+Estruturação do projeto — separação de responsabilidades, nomenclatura de módulos, integração de API
 Design — sistema de tokens, paleta de cores, tipografia
 ---
-Desenvolvido em Junho/2026
+Desenvolvido em Maio/2026
